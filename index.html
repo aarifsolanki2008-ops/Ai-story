@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Safari – Best Games & Apps Download</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0b0f0e;
+      --card: #131918;
+      --card2: #1a2120;
+      --green: #00e87a;
+      --green2: #00c462;
+      --orange: #ff6b2b;
+      --text: #eef2f0;
+      --muted: #6b7c76;
+      --border: rgba(255,255,255,0.07);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Instrument Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 48px;
+      background: rgba(11,15,14,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    .logo-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.5px;
+    }
+
+    .logo-name span { color: var(--green); }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-right a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-right a:hover { color: var(--text); }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+    }
+
+    .nav-search input {
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: 'Instrument Sans', sans-serif;
+      width: 160px;
+    }
+    .nav-search input::placeholder { color: var(--muted); }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 24px 80px;
+      overflow: hidden;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(0,232,122,0.12) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .hero-glow2 {
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(255,107,43,0.08) 0%, transparent 70%);
+      top: 30%; right: 10%;
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,232,122,0.08);
+      border: 1px solid rgba(0,232,122,0.2);
+      border-radius: 50px;
+      padding: 8px 20px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--green);
+      margin-bottom: 32px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -3px;
+      margin-bottom: 24px;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+
+    .hero h1 .green { color: var(--green); }
+    .hero h1 .orange { color: var(--orange); }
+
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 44px;
+      font-weight: 300;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+
+    .hero-sub strong { color: var(--text); font-weight: 500; }
+
+    .hero-search {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px 6px 6px 20px;
+      max-width: 520px;
+      width: 100%;
+      margin-bottom: 48px;
+      animation: fadeUp 0.7s ease 0.3s both;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.3);
+    }
+
+    .hero-search input {
+      flex: 1;
+      background: none;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 1rem;
+      font-family: 'Instrument Sans', sans-serif;
+    }
+    .hero-search input::placeholder { color: var(--muted); }
+
+    .search-btn {
+      background: var(--green);
+      color: #0b0f0e;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .search-btn:hover { background: var(--green2); transform: scale(1.03); }
+
+    .hero-cats {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      animation: fadeUp 0.7s ease 0.4s both;
+    }
+
+    .cat-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--green);
+      color: #0b0f0e;
+      border-color: var(--green);
+    }
+
+    /* STATS */
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 60px;
+      flex-wrap: wrap;
+      padding: 40px 24px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+    }
+
+    .stat { text-align: center; }
+    .stat .n {
+      font-family: 'Syne', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--green);
+    }
+    .stat .l { font-size: 0.8rem; color: var(--muted); margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* SECTION */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 70px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 32px;
+    }
+
+    .sec-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .sec-title span { color: var(--green); }
+
+    .see-all {
+      color: var(--green);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+    .see-all:hover { opacity: 0.7; }
+
+    /* APP GRID */
+    .app-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .app-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0,232,122,0.3);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.3);
+    }
+
+    .app-icon {
+      width: 60px; height: 60px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 14px;
+    }
+
+    .app-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .app-cat {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .app-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-rating {
+      font-size: 0.8rem;
+      color: #ffd700;
+      font-weight: 600;
+    }
+
+    .app-size {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .dl-btn {
+      display: block;
+      background: rgba(0,232,122,0.1);
+      color: var(--green);
+      border: 1px solid rgba(0,232,122,0.2);
+      border-radius: 50px;
+      padding: 8px 0;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 14px;
+      transition: background 0.2s;
+      font-family: 'Syne', sans-serif;
+    }
+    .app-card:hover .dl-btn {
+      background: var(--green);
+      color: #0b0f0e;
+    }
+
+    /* FEATURED BANNER */
+    .featured-banner {
+      background: linear-gradient(135deg, #0d2b1a, #0b1f15);
+      border: 1px solid rgba(0,232,122,0.15);
+      border-radius: 24px;
+      padding: 48px 40px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-banner::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 300px; height: 300px;
+      background: radial-gradient(circle, rgba(0,232,122,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .feat-icon {
+      font-size: 5rem;
+      flex-shrink: 0;
+    }
+
+    .feat-tag {
+      display: inline-block;
+      background: var(--green);
+      color: #0b0f0e;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 12px;
+      font-family: 'Syne', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .feat-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .feat-desc {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .feat-dl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: #0b0f0e;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      font-family: 'Syne', sans-serif;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .feat-dl-btn:hover { background: var(--green2); transform: scale(1.03); }
+
+    /* CATEGORIES */
+    .cat-section {
+      background: var(--card);
+      padding: 70px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 14px;
+      max-width: 1200px;
+      margin: 32px auto 0;
+    }
+
+    .cat-card {
+      background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+
+    .cat-card:hover {
+      border-color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .cat-emoji { font-size: 2rem; margin-bottom: 10px; }
+    .cat-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; }
+    .cat-count { font-size: 0.75rem; color: var(--muted); }
+
+    /* HOW TO DOWNLOAD */
+    .how-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 70px 24px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .how-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+    }
+
+    .how-num {
+      width: 44px; height: 44px;
+      background: linear-gradient(135deg, var(--green), var(--green2));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #0b0f0e;
+      margin: 0 auto 16px;
+    }
+
+    .how-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .how-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.6;
+      font-weight: 300;
+    }
+
+    /* SUBMIT APP */
+    .submit-section {
+      background: linear-gradient(135deg, var(--card), var(--card2));
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .submit-section h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -1px;
+      margin-bottom: 14px;
+    }
+
+    .submit-section h2 span { color: var(--green); }
+
+    .submit-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .submit-form {
+      display: flex;
+      gap: 12px;
+      max-width: 500px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .submit-form input {
+      flex: 1;
+      min-width: 240px;
+      padding: 14px 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: var(--text);
+      font-size: 0.95rem;
+      font-family: 'Instrument Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .submit-form input:focus { border-color: var(--green); }
+    .submit-form input::placeholder { color: var(--muted); }
+
+    .submit-btn {
+      background: var(--green);
+      color: #0b0f0e;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      font-family: 'Syne', sans-serif;
+      transition: background 0.2s;
+    }
+    .submit-btn:hover { background: var(--green2); }
+
+    /* FOOTER */
+    footer {
+      background: #080c0b;
+      border-top: 1px solid var(--border);
+      padding: 40px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .footer-logo span { color: var(--green); }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--text); }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 14px 20px; }
+      .nav-search { display: none; }
+      .nav-right a { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .featured-banner { flex-direction: column; padding: 32px 24px; text-align: center; }
+      .sec-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      footer { flex-direction: column; text-align: center; padding: 28px 20px; }
+      .stats-row { gap: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="logo-mark">🦁</div>
+    <span class="logo-name">Safari<span>.</span></span>
+  </a>
+  <div class="nav-right">
+    <a href="#games">Games</a>
+    <a href="#apps">Apps</a>
+    <a href="#categories">Categories</a>
+    <div class="nav-search">
+      <span>🔍</span>
+      <input type="text" placeholder="Search games, apps..."/>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-badge">🦁 India Ka #1 App & Game Store</div>
+
+  <h1>Download <span class="green">Games</span><br/>& <span class="orange">Apps</span> Free</h1>
+
+  <p class="hero-sub">
+    <strong>Safari</strong> par milenge India ke best games aur apps — bilkul <strong>free download</strong>! Har roz naye apps, trending games, aur exclusive content!
+  </p>
+
+  <div class="hero-search">
+    <input type="text" id="search-input" placeholder="Kaunsa game ya app dhundh rahe ho?"/>
+    <button class="search-btn" onclick="handleSearch()">Search 🔍</button>
+  </div>
+
+  <div class="hero-cats">
+    <div class="cat-pill active" onclick="filterCat(this,'all')">🌟 Sab</div>
+    <div class="cat-pill" onclick="filterCat(this,'game')">🎮 Games</div>
+    <div class="cat-pill" onclick="filterCat(this,'app')">📱 Apps</div>
+    <div class="cat-pill" onclick="filterCat(this,'action')">⚔️ Action</div>
+    <div class="cat-pill" onclick="filterCat(this,'education')">📚 Education</div>
+    <div class="cat-pill" onclick="filterCat(this,'tools')">🔧 Tools</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat"><div class="n">500+</div><div class="l">Apps & Games</div></div>
+  <div class="stat"><div class="n">1L+</div><div class="l">Downloads</div></div>
+  <div class="stat"><div class="n">100%</div><div class="l">Free</div></div>
+  <div class="stat"><div class="n">Safe</div><div class="l">Verified</div></div>
+</div>
+
+<!-- FEATURED -->
+<div class="section">
+  <div class="featured-banner">
+    <div class="feat-icon">🏆</div>
+    <div>
+      <div class="feat-tag">⭐ FEATURED APP OF THE WEEK</div>
+      <div class="feat-title">BGMI — Battlegrounds Mobile India</div>
+      <div class="feat-desc">India ka sabse popular battle royale game! 100 players, ek winner. Kya aap survive kar sakte ho? Latest version, free download!</div>
+      <a href="https://play.google.com/store/apps/details?id=com.pubg.imobile" target="_blank" class="feat-dl-btn">⬇️ Free Download Karo</a>
+    </div>
+  </div>
+
+  <!-- TRENDING GAMES -->
+  <div id="games">
+    <div class="sec-header">
+      <div class="sec-title">🔥 Trending <span>Games</span></div>
+      <a href="#" class="see-all">Sab Dekho →</a>
+    </div>
+    <div class="app-grid" id="games-grid">
+
+      <a href="https://play.google.com/store/apps/details?id=com.pubg.imobile" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#1a3a2a,#0d2b1a)">🏆</div>
+        <div class="app-name">BGMI</div>
+        <div class="app-cat">🎮 Battle Royale</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.8</span>
+          <span class="app-size">1.5 GB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.garena.freefireth" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#3a1a0a,#2b0d0d)">🔥</div>
+        <div class="app-name">Free Fire MAX</div>
+        <div class="app-cat">🎮 Action</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.6</span>
+          <span class="app-size">900 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.supercell.clashofclans" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#1a2a3a,#0d1b2b)">⚔️</div>
+        <div class="app-name">Clash of Clans</div>
+        <div class="app-cat">🎮 Strategy</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.7</span>
+          <span class="app-size">300 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.mojang.minecraftpe" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#1a3a1a,#143314)">🌍</div>
+        <div class="app-name">Minecraft</div>
+        <div class="app-cat">🎮 Adventure</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.5</span>
+          <span class="app-size">150 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.kiloo.subwaysurf" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#2a1a3a,#1a0d2b)">🏃</div>
+        <div class="app-name">Subway Surfers</div>
+        <div class="app-cat">🎮 Runner</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.4</span>
+          <span class="app-size">120 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.innersloth.spacemafia" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#3a2a1a,#2b1a0d)">🚀</div>
+        <div class="app-name">Among Us</div>
+        <div class="app-cat">🎮 Multiplayer</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.3</span>
+          <span class="app-size">50 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- TRENDING APPS -->
+  <div id="apps" style="margin-top:60px">
+    <div class="sec-header">
+      <div class="sec-title">📱 Top <span>Apps</span></div>
+      <a href="#" class="see-all">Sab Dekho →</a>
+    </div>
+    <div class="app-grid">
+
+      <a href="https://play.google.com/store/apps/details?id=com.whatsapp" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#0a2a1a,#062014)">💬</div>
+        <div class="app-name">WhatsApp</div>
+        <div class="app-cat">📱 Messaging</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.9</span>
+          <span class="app-size">60 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#3a1a2a,#2b0d1a)">📸</div>
+        <div class="app-name">Instagram</div>
+        <div class="app-cat">📱 Social Media</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.7</span>
+          <span class="app-size">80 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.google.android.youtube" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#3a0a0a,#2b0505)">▶️</div>
+        <div class="app-name">YouTube</div>
+        <div class="app-cat">📱 Video</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.8</span>
+          <span class="app-size">100 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.canva.editor" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#1a0a3a,#0d062b)">🎨</div>
+        <div class="app-name">Canva</div>
+        <div class="app-cat">📱 Design</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.8</span>
+          <span class="app-size">75 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.duolingo" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#1a3a0a,#0d2b06)">🦉</div>
+        <div class="app-name">Duolingo</div>
+        <div class="app-cat">📚 Education</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.6</span>
+          <span class="app-size">45 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.spotify.music" target="_blank" class="app-card">
+        <div class="app-icon" style="background:linear-gradient(135deg,#0a3a1a,#062b10)">🎵</div>
+        <div class="app-name">Spotify</div>
+        <div class="app-cat">📱 Music</div>
+        <div class="app-meta">
+          <span class="app-rating">⭐ 4.7</span>
+          <span class="app-size">55 MB</span>
+        </div>
+        <div class="dl-btn">⬇️ Download</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="cat-section" id="categories">
+  <div style="max-width:1200px;margin:0 auto">
+    <div style="text-align:center;margin-bottom:8px">
+      <div style="font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green)">Browse By</div>
+      <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-1px;margin-top:8px">Categories</h2>
+    </div>
+    <div class="cat-grid">
+      <a href="#" class="cat-card"><div class="cat-emoji">🎮</div><div class="cat-name">Action Games</div><div class="cat-count">120+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">🏏</div><div class="cat-name">Sports Games</div><div class="cat-count">80+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">🧩</div><div class="cat-name">Puzzle Games</div><div class="cat-count">60+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">📚</div><div class="cat-name">Education</div><div class="cat-count">50+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">🔧</div><div class="cat-name">Tools & Utility</div><div class="cat-count">90+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">🎵</div><div class="cat-name">Music & Audio</div><div class="cat-count">40+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">📸</div><div class="cat-name">Photo & Video</div><div class="cat-count">70+ apps</div></a>
+      <a href="#" class="cat-card"><div class="cat-emoji">🤖</div><div class="cat-name">AI Apps</div><div class="cat-count">30+ apps</div></a>
+    </div>
+  </div>
+</div>
+
+<!-- HOW TO DOWNLOAD -->
+<div class="how-section">
+  <div style="font-size:0.75rem;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px">Aasaan Hai!</div>
+  <h2 style="font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;letter-spacing:-1px">Download Kaise Karein?</h2>
+  <div class="how-grid">
+    <div class="how-card">
+      <div class="how-num">1</div>
+      <h3>App Dhundho</h3>
+      <p>Search bar mein game ya app ka naam likhein ya categories browse karein</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">2</div>
+      <h3>Details Dekho</h3>
+      <p>Rating, size aur reviews dekho — phir decide karo download karna hai ya nahi</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">3</div>
+      <h3>Download Karo</h3>
+      <p>Green Download button dabao — seedha Play Store ya official site par jaayenge</p>
+    </div>
+    <div class="how-card">
+      <div class="how-num">4</div>
+      <h3>Enjoy Karo!</h3>
+      <p>Install karo aur enjoy karo — bilkul free, bilkul safe!</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUBMIT APP -->
+<div class="submit-section">
+  <h2>Apna App <span>Submit Karo</span>!</h2>
+  <p>Kya aapne koi app ya game banaya hai? Safari par list karwao — lakho log dekhenge!</p>
+  <div class="submit-form">
+    <input type="text" id="submit-input" placeholder="App ka naam ya link likhein..." />
+    <button class="submit-btn" onclick="handleSubmit()">Submit Karo 🚀</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Safari<span>.</span></div>
+  <div class="footer-links">
+    <a href="#games">Games</a>
+    <a href="#apps">Apps</a>
+    <a href="#categories">Categories</a>
+    <a href="https://youtube.com/@aistoryhubofficial0" target="_blank">YouTube</a>
+  </div>
+  <div class="footer-copy">© 2025 Safari — By Aarif Solanki</div>
+</footer>
+
+<script>
+  function handleSearch() {
+    var q = document.getElementById('search-input').value.trim();
+    if (!q) return;
+    alert('Searching for: ' + q + '\n\nJald hi search feature aa raha hai!');
+  }
+
+  function filterCat(el, cat) {
+    document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  function handleSubmit() {
+    var val = document.getElementById('submit-input').value.trim();
+    if (!val) { alert('App ka naam likhein!'); return; }
+    alert('Shukriya! "' + val + '" ka request receive ho gaya. Jald hi add karenge!');
+    document.getElementById('submit-input').value = '';
+  }
+</script>
+</body>
+</html>
